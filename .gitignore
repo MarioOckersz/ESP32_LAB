@@ -1,0 +1,45 @@
+# File Summary: Git ignore rules for ESP32_LAB to exclude local credentials,
+# private keys, compiled firmware binaries, and build directories from public commits.
+
+# Local credentials and environment files
+secrets.h
+include/secrets.h
+*.secret
+*.secrets
+.env
+.env.*
+!.env.example
+
+# Cryptographic keys, certificates, and signing material
+*.pem
+*.key
+*.crt
+*.der
+*.p12
+*.pfx
+signing_key*
+*private_key*
+
+# Compiled firmware binaries and flash images
+*.bin
+*.elf
+*.hex
+*.map
+*.partitions.csv
+bootloader.bin
+ota_data_initial.bin
+
+# Arduino, PlatformIO, and ESP-IDF build directories
+build/
+.pio/
+.arduino/
+sdkconfig
+sdkconfig.old
+
+# OS and IDE temporary files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
