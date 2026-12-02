@@ -9,7 +9,15 @@ arduino-cli upload -p /dev/ttyACM0 --fqbn esp32:esp32:esp32s3 stage_01_ota_basel
 
 arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs --export-binaries stage_01_ota_baseline
 
+#flash
+arduino-cli upload -p /dev/ttyACM0 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs stage_01_ota_baseline
+
+
+#For serial monitor and fetching IPadress
+arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200
+
+
 
 
 # Compile Stage 2 target firmware to produce the .bin for OTA upload
-arduino-cli compile --fqbn esp32:esp32:esp32s3 --export-binaries stage_02_ota_target
+arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs --export-binaries stage_02_ota_target
