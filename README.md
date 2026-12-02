@@ -1,4 +1,4 @@
-# esp32s3-ota-lab
+# ESP32_LAB
 
 A staged Over-The-Air (OTA) firmware testbed for the ESP32-S3 before industrial or production deployment.
 
