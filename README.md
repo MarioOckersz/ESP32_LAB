@@ -26,18 +26,5 @@ This repository is public. Do not commit real Wi-Fi SSIDs, passwords, API keys, 
 - Commit only a template file such as `include/secrets.example.h` with placeholder values.
 - Check `git status` and commit history before pushing to GitHub.
 
-## Repository Structure
 
-```text
-esp32s3-ota-lab/
-├── README.md
-├── .gitignore
-├── docs/
-│   └── diagrams/
-├── include/
-│   └── secrets.example.h
-│   └── secrets.h
-├── fw-v1-red-ota/
-├── fw-v2-green-ota/
-├── signed-ota/
 └── failproof-rollback/
