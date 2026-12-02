@@ -1,0 +1,15 @@
+# Check connected ESP32-S3 serial ports and installed cores
+arduino-cli board list
+arduino-cli core list
+
+# Compile and flash Stage 1 baseline over USB
+arduino-cli board details --fqbn esp32:esp32:esp32s3
+arduino-cli compile --fqbn esp32:esp32:esp32s3 --export-binaries stage_01_ota_baseline
+arduino-cli upload -p /dev/ttyACM0 --fqbn esp32:esp32:esp32s3 stage_01_ota_baseline
+
+arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs --export-binaries stage_01_ota_baseline
+
+
+
+# Compile Stage 2 target firmware to produce the .bin for OTA upload
+arduino-cli compile --fqbn esp32:esp32:esp32s3 --export-binaries stage_02_ota_target
